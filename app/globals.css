@@ -24,3 +24,47 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+body {
+  background: #16172a;
+  color: white;
+}
+
+.hero-swiper,
+.popular-swiper {
+  --swiper-navigation-color: #fbbf24;
+  --swiper-pagination-color: #fbbf24;
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  width: 28px;
+  height: 4px;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  background: #fbbf24;
+}
+
+.hero-swiper .swiper-pagination {
+  bottom: 25px !important;
+}
+
+.poster-marquee {
+  animation: marquee 65s linear infinite;
+}
+
+.poster-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
