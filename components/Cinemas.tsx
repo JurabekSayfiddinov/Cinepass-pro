@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { MapPin, Clapperboard } from "lucide-react";
-
+import Link from "next/link";
 interface Cinema {
   id: number;
   name: string;
@@ -63,9 +63,23 @@ export default function Cinemas() {
                 {e.address}
               </p>
 
-              <button className="mt-6 w-full rounded-xl bg-amber-400 py-3 font-semibold text-black transition hover:bg-amber-300">
-                Смотреть сеансы
-              </button>
+            <div className="mt-6 flex flex-wrap gap-3">
+
+  <Link
+    href={`/cinemas/${e.id}`}
+    className="rounded-xl bg-amber-400 px-5 py-3 font-bold text-black transition hover:bg-amber-300"
+  >
+    Подробнее
+  </Link>
+
+  <Link
+    href={`/cinemas/${e.id}/tour`}
+    className="rounded-xl border border-white/20 px-5 py-3 font-bold transition hover:border-amber-400 hover:text-amber-400"
+  >
+    3D-тур
+  </Link>
+
+</div>
             </div>
           </div>
         ))}
